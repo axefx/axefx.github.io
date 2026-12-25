@@ -1,10 +1,10 @@
 ---
 title: "K-Nearest Neighbors Classifier"
-cover: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Tree_0001.svg/1024px-Tree_0001.svg.png"
+cover: "https://raw.githubusercontent.com/axefx/axefx.github.io/source/content/sample-posts/06–25-2020-KNearest_Neighbors/kd-tree.png"
 date: "06/25/20"
-category: "Data_Science"
+category: "Data Science"
 tags:
-  - Data_Science
+  - Data Science
 ---
 
 ## Using A KNN Classifier

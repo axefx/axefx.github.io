@@ -1,22 +1,30 @@
 import React from "react";
 import Helmet from "react-helmet";
 import { graphql } from "gatsby";
-import PostListing from "../components/PostListing/PostListing";
+import PostListing from "../components/PostListing";
 import config from "../../data/SiteConfig";
-import MainLayout from "../components/Layout";
+import { kebabCase } from "../utils";
+import Layout from "../components/Layout";
 
 export default class TagTemplate extends React.Component {
   render() {
     const tag = this.props.pageContext.tag;
     const postEdges = this.props.data.allMarkdownRemark.edges;
     return (
-      <MainLayout location={this.props.location} className="tag-container">
+      <Layout>
         <Helmet>
           <title>{`Posts tagged as "${tag}" | ${config.siteTitle}`}</title>
-          <link rel="canonical" href={`${config.siteUrl}/tags/${tag}`} />
+          <link
+            rel="canonical"
+            href={`${config.siteUrl}/tags/${kebabCase(tag)}/`}
+          />
         </Helmet>
-        <PostListing postEdges={postEdges} />
-      </MainLayout>
+        <PostListing
+          title={`Posts about ${tag}`}
+          level={1}
+          postEdges={postEdges}
+        />
+      </Layout>
     );
   }
 }
@@ -26,7 +34,7 @@ export const pageQuery = graphql`
   query TagPage($tag: String) {
     allMarkdownRemark(
       limit: 1000
-      sort: { fields: [frontmatter___date], order: DESC }
+      sort: { fields: [fields___date], order: DESC }
       filter: { frontmatter: { tags: { in: [$tag] } } }
     ) {
       totalCount
@@ -34,6 +42,7 @@ export const pageQuery = graphql`
         node {
           fields {
             slug
+            date(formatString: "MMMM D, YYYY")
           }
           excerpt
           timeToRead
@@ -41,7 +50,6 @@ export const pageQuery = graphql`
             title
             tags
             cover
-            date
           }
         }
       }

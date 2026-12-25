@@ -11,7 +11,7 @@ module.exports = {
       feed_url: config.siteUrl + config.siteRss,
       title: config.siteTitle,
       description: config.siteDescription,
-      image_url: `${config.siteUrl}/logos/logo-512.png`,
+      image_url: `${config.siteUrl}/logos/logo-1024.png`,
       author: config.userName,
       copyright: config.copyright,
     },
@@ -46,20 +46,13 @@ module.exports = {
       },
     },
     {
-      resolve: "gatsby-plugin-google-analytics",
-      options: {
-        trackingId: config.siteGATrackingID,
-      },
-    },
-    {
       resolve: "gatsby-plugin-nprogress",
       options: {
-        color: config.themeColor,
+        color: "#7cc796",
       },
     },
     "gatsby-plugin-sharp",
     "gatsby-plugin-catch-links",
-    "gatsby-plugin-twitter",
     "gatsby-plugin-sitemap",
     {
       resolve: "gatsby-plugin-manifest",
@@ -73,13 +66,13 @@ module.exports = {
         display: "minimal-ui",
         icons: [
           {
-            src: "/logos/logo-192x192.png",
-            sizes: "192x192",
+            src: "/logos/logo-48.png",
+            sizes: "48x48",
             type: "image/png",
           },
           {
-            src: "/logos/logo-512x512.png",
-            sizes: "512x512",
+            src: "/logos/logo-1024.png",
+            sizes: "1024x1024",
             type: "image/png",
           },
         ],
@@ -119,7 +112,7 @@ module.exports = {
               const rssMetadata = ctx.query.site.siteMetadata.rssMetadata;
               return ctx.query.allMarkdownRemark.edges.map((edge) => ({
                 categories: edge.node.frontmatter.tags,
-                date: edge.node.frontmatter.date,
+                date: edge.node.fields.date,
                 title: edge.node.frontmatter.title,
                 description: edge.node.excerpt,
                 author: rssMetadata.author,
@@ -132,14 +125,14 @@ module.exports = {
             {
               allMarkdownRemark(
                 limit: 1000,
-                sort: { order: DESC, fields: [frontmatter___date] },
+                sort: { order: DESC, fields: [fields___date] },
               ) {
                 edges {
                   node {
                     excerpt
                     html
                     timeToRead
-                    fields { slug }
+                    fields { slug date }
                     frontmatter {
                       title
                       cover

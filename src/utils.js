@@ -18,9 +18,10 @@ function kebabCase(string) {
   return result;
 }
 
-function capitalize(string) {
-  return string.charAt(0).toUpperCase() + string.slice(1);
+// Posts are dated MM/DD/YY, which sorts wrongly once the year changes.
+function toIsoDate(date) {
+  const [month, day, year] = date.split("/");
+  return `20${year}-${month}-${day}`;
 }
 
-const isBrowser = typeof window !== "undefined";
-module.exports = { kebabCase, capitalize, isBrowser };
+module.exports = { kebabCase, toIsoDate };

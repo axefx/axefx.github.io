@@ -1,0 +1,36 @@
+# Builds the site and publishes it whenever the source branch changes, so merging a post puts it live.
+# One-time setup: Settings > Pages > Build and deployment > Source > GitHub Actions.
+name: deploy
+
+on:
+  push:
+    branches: [source]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 16
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: pages
+        uses: actions/deploy-pages@v5
