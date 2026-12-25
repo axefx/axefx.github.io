@@ -1,13 +1,15 @@
 const path = require("path");
-const { kebabCase } = require("./src/utils");
+const { kebabCase, toIsoDate } = require("./src/utils");
 
 const postNodes = [];
 
 function addSibilingNodes(boundActionCreators) {
   const { createNodeField } = boundActionCreators;
+  // Oldest first, so "next" is always the newer post.
+  postNodes.sort((a, b) => a.fields.date.localeCompare(b.fields.date));
   for (let i = 0; i < postNodes.length; i += 1) {
     const nextID = i + 1 < postNodes.length ? i + 1 : 0;
-    const prevID = i - 1 > 0 ? i - 1 : postNodes.length - 1;
+    const prevID = i - 1 >= 0 ? i - 1 : postNodes.length - 1;
     const currNode = postNodes[i];
     const nextNode = postNodes[nextID];
     const prevNode = postNodes[prevID];
@@ -59,6 +61,11 @@ exports.onCreateNode = ({ node, actions, getNode }) => {
       slug = `/${parsedFilePath.dir}/`;
     }
     createNodeField({ node, name: "slug", value: slug });
+    createNodeField({
+      node,
+      name: "date",
+      value: toIsoDate(node.frontmatter.date),
+    });
     postNodes.push(node);
   }
 
