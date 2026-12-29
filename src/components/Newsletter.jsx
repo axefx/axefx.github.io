@@ -7,8 +7,9 @@ const Newsletter = () => {
     <div className="wrap narrow section newsletter">
       <h1>I test AI tools and show you the numbers</h1>
       <p>
-        One email for each project I finish, written for people who code. It
-        goes with the videos on my YouTube channel, Not in the Demo.
+        Not in the Demo is one email for each project I finish, written for
+        people who code. It goes with the videos on my YouTube channel of the
+        same name.
       </p>
       <h2>In every issue</h2>
       <ul>
@@ -33,7 +34,8 @@ const Newsletter = () => {
             </button>
           </div>
           <p className="meta">
-            It&apos;s free, and every email has an unsubscribe link.
+            You&apos;ll get an email with a link to confirm. It&apos;s free, and
+            you can unsubscribe any time.
           </p>
         </form>
       ) : (
