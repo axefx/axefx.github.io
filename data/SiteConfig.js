@@ -35,7 +35,7 @@ module.exports = {
   // Newsletter sign-up page. The page says sign-ups open soon until formAction is filled in.
   // Copy both values from the form's HTML embed code in the newsletter service.
   newsletter: {
-    formAction: "", // The form's action="..." address.
+    formAction: "https://app.kit.com/forms/10397569/subscriptions", // The form's action="..." address.
     emailField: "email_address", // The email input's name="..." value.
   },
   copyright: `© ${new Date().getFullYear()} axeFx`, // Copyright string for the footer of the website and RSS feed.
