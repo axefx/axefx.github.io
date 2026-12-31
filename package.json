@@ -2,7 +2,7 @@
   "name": "axefx",
   "description": "A software developer blog, with Advanced design in mind.",
   "version": "1.1.0",
-  "author": "Axel <axellfx@gmail.com>",
+  "author": "Axel <axacorro@gmail.com>",
   "dependencies": {
     "babel-plugin-lodash": "^3.2.11",
     "font-awesome": "^4.7.0",

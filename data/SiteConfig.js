@@ -29,7 +29,7 @@ module.exports = {
     },
     {
       label: "Email",
-      url: "mailto:axellfx@gmail.com",
+      url: "mailto:axacorro@gmail.com",
     },
   ],
   // Newsletter sign-up page. The page says sign-ups open soon until formAction is filled in.
